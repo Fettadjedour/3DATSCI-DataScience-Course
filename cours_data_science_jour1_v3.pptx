@@ -1,0 +1,646 @@
+{
+ "nbformat": 4,
+ "nbformat_minor": 5,
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "name": "python",
+   "version": "3.11.0"
+  }
+ },
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Séance 1 — Fondamentaux Data Science\n",
+    "## Formation 3DATSCI / E3DAD — Jour 1\n",
+    "\n",
+    "---\n",
+    "\n",
+    "| | |\n",
+    "|---|---|\n",
+    "| **Formateur** | Fetta Sizine |\n",
+    "| **Duree** | 7 heures |\n",
+    "| **Modules** | 01, 02, 03, 04, 05, 07 |\n",
+    "| **Source** | IBM Data Science Professional Certificate |\n",
+    "\n",
+    "**Objectifs de la seance :**\n",
+    "- Comprendre le pipeline Data Scientist\n",
+    "- Maitriser les outils de base (Jupyter, GitHub, Pandas, NumPy)\n",
+    "- Appliquer la methodologie CRISP-DM\n",
+    "- Realiser une premiere analyse exploratoire (EDA)\n",
+    "\n",
+    "---\n",
+    "> **Comment utiliser ce notebook ?**  \n",
+    "> Les cellules marquees `TODO` sont a completer par les etudiants.  \n",
+    "> Les cellules avec du code complet sont des exemples ou des corrections.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "## Module 01 — Qu'est-ce que la Data Science ?\n",
+    "*Source IBM : [What is Data Science?](https://www.coursera.org/learn/what-is-datascience)*\n",
+    "\n",
+    "La Data Science est a l'intersection de trois domaines :\n",
+    "```\n",
+    "    Statistiques\n",
+    "         |\n",
+    "  Data Science\n",
+    "    /         \\\n",
+    "Informatique  Expertise Metier\n",
+    "```\n",
+    "\n",
+    "**Le pipeline Data Scientist :**\n",
+    "```\n",
+    "Collecte --> Nettoyage --> EDA --> Modelisation --> Communication\n",
+    "```\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 1.1 — Reflexion\n",
+    "> Repondez aux questions suivantes dans la cellule Markdown ci-dessous.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "**Vos reponses :**\n",
+    "\n",
+    "1. Citez 3 secteurs qui utilisent la Data Science :  \n",
+    "   - _Votre reponse ici_\n",
+    "\n",
+    "2. Quelle est la difference entre Data Analyst et Data Scientist ?  \n",
+    "   - _Votre reponse ici_\n",
+    "\n",
+    "3. Quel probleme voudriez-vous resoudre avec la Data Science ?  \n",
+    "   - _Votre reponse ici_\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "## Module 02 — Setup & Outils\n",
+    "*Source : [Jupyter](https://jupyter.org/) | [GitHub Guides](https://docs.github.com/en/get-started)*\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# Verification de l'environnement\n",
+    "import sys\n",
+    "print(f'Python version : {sys.version}')\n",
+    "\n",
+    "# Imports principaux\n",
+    "import pandas as pd\n",
+    "import numpy as np\n",
+    "import matplotlib.pyplot as plt\n",
+    "import seaborn as sns\n",
+    "\n",
+    "print(f'pandas  : {pd.__version__}')\n",
+    "print(f'numpy   : {np.__version__}')\n",
+    "print('Environnement OK !')"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 2.1 — Votre premiere cellule\n",
+    "> Completez la cellule ci-dessous pour afficher votre nom et la date du jour.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Importer le module `datetime` et afficher : votre prenom + la date d'aujourd'hui au format JJ/MM/AAAA\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Rappel Git — Commandes essentielles\n",
+    "```bash\n",
+    "# Configurer Git (une seule fois)\n",
+    "git config --global user.name  'Votre Nom'\n",
+    "git config --global user.email 'votre@email.com'\n",
+    "\n",
+    "# Workflow quotidien\n",
+    "git init                    # initialiser un repo\n",
+    "git add .                   # ajouter tous les fichiers\n",
+    "git commit -m 'mon message' # sauvegarder\n",
+    "git push origin main        # envoyer sur GitHub\n",
+    "```\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "## Module 03 — Methodologie CRISP-DM\n",
+    "*Source IBM : [CRISP-DM](https://www.ibm.com/docs/en/spss-modeler/18.2.0?topic=dm-crisp-help)*\n",
+    "\n",
+    "| Etape | Question cle |\n",
+    "|-------|-------------|\n",
+    "| 1. Business Understanding | Que veut-on predire/analyser ? |\n",
+    "| 2. Data Understanding | Quelles donnees avons-nous ? |\n",
+    "| 3. Data Preparation | Les donnees sont-elles propres ? |\n",
+    "| 4. Modeling | Quel algorithme utiliser ? |\n",
+    "| 5. Evaluation | Le modele repond-il au probleme ? |\n",
+    "| 6. Deployment | Comment livrer le resultat ? |\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 3.1 — Appliquer CRISP-DM\n",
+    "> **Cas :** Une banque veut predire si un client va rembourser son pret.\n",
+    "> Completez le tableau dans la cellule Markdown ci-dessous.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "| Etape CRISP-DM | Votre reponse pour la banque |\n",
+    "|----------------|------------------------------|\n",
+    "| Business Understanding | _?_ |\n",
+    "| Data Understanding | _?_ |\n",
+    "| Data Preparation | _?_ |\n",
+    "| Modeling | _?_ |\n",
+    "| Evaluation | _?_ |\n",
+    "| Deployment | _?_ |\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "## Module 04 — Python pour la Data Science (Revision)\n",
+    "*Source : [Python Docs](https://docs.python.org/3/) | [Real Python](https://realpython.com/)*\n",
+    "\n",
+    "> Ce module est une **revision**. L'objectif est de reconnectez Python au contexte Data Science.\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### 4.1 Structures de donnees essentielles\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# Exemple : liste vs dictionnaire vs DataFrame\n",
+    "employes = [\n",
+    "    {'nom': 'Alice', 'age': 30, 'salaire': 4500},\n",
+    "    {'nom': 'Bob',   'age': 25, 'salaire': 3800},\n",
+    "    {'nom': 'Carol', 'age': 35, 'salaire': 5200},\n",
+    "]\n",
+    "\n",
+    "# Convertir en DataFrame\n",
+    "df = pd.DataFrame(employes)\n",
+    "print('DataFrame cree :')\n",
+    "print(df)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 4.1\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Ajouter une colonne 'salaire_mensuel_net' = salaire * 0.77 (apres charges)\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 4.2\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Filtrer les employes dont l'age est superieur a 28 ans et afficher le resultat\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 4.3\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Calculer le salaire moyen par tranche d'age : moins de 30 ans vs 30 ans et plus\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### 4.2 NumPy — Operations vectorisees\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# Comparaison boucle vs NumPy\n",
+    "import time\n",
+    "\n",
+    "n = 1_000_000\n",
+    "data = list(range(n))\n",
+    "\n",
+    "# Methode 1 : boucle Python\n",
+    "t1 = time.time()\n",
+    "result_boucle = [x**2 for x in data]\n",
+    "t2 = time.time()\n",
+    "print(f'Boucle Python : {(t2-t1)*1000:.1f} ms')\n",
+    "\n",
+    "# Methode 2 : NumPy vectorise\n",
+    "arr = np.array(data)\n",
+    "t3 = time.time()\n",
+    "result_numpy = arr**2\n",
+    "t4 = time.time()\n",
+    "print(f'NumPy         : {(t4-t3)*1000:.1f} ms')\n",
+    "print(f'NumPy est {(t2-t1)/(t4-t3):.0f}x plus rapide !')"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 4.4\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Creer un array NumPy de 100 nombres aleatoires entre 0 et 1. Calculer la moyenne, l'ecart-type et le max. Utiliser np.random.seed(42) pour la reproductibilite.\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "## Module 05 — Mini-Projet : Analyse d'un Dataset Reel\n",
+    "*Source : [Kaggle Datasets](https://www.kaggle.com/datasets) | [Plotly](https://dash.plotly.com/)*\n",
+    "\n",
+    "> Vous allez travailler sur le dataset **Titanic** — un classique pour debuter.\n",
+    "> Objectif : repondre a 3 questions analytiques avec Pandas.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# Creation d'un mini-dataset Titanic simplifie\n",
+    "np.random.seed(42)\n",
+    "n = 200\n",
+    "\n",
+    "titanic = pd.DataFrame({\n",
+    "    'PassengerId': range(1, n+1),\n",
+    "    'Survived':    np.random.choice([0, 1], n, p=[0.62, 0.38]),\n",
+    "    'Pclass':      np.random.choice([1, 2, 3], n, p=[0.24, 0.21, 0.55]),\n",
+    "    'Sex':         np.random.choice(['male', 'female'], n, p=[0.65, 0.35]),\n",
+    "    'Age':         np.clip(np.random.normal(29, 14, n), 1, 80).round(0),\n",
+    "    'Fare':        np.clip(np.random.exponential(32, n), 5, 500).round(2),\n",
+    "    'Embarked':    np.random.choice(['S', 'C', 'Q'], n, p=[0.72, 0.19, 0.09]),\n",
+    "})\n",
+    "\n",
+    "print(f'Dataset Titanic : {titanic.shape}')\n",
+    "titanic.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 5.1 — Exploration initiale\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Afficher : (1) les types de colonnes, (2) les valeurs manquantes, (3) les statistiques descriptives\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 5.2 — Questions analytiques\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Question 1 : Quel est le taux de survie global ? Et par sexe ? Afficher en pourcentages.\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Question 2 : Quel est l'age moyen des survivants vs non-survivants ? Y a-t-il une difference significative ?\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Question 3 : Quel classe (Pclass 1, 2 ou 3) a le meilleur taux de survie ? Creer un barplot.\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "## Module 07 — Data Analysis with Python — EDA Statistique\n",
+    "*Source : [Pandas User Guide](https://pandas.pydata.org/docs/) | [SciPy Stats](https://docs.scipy.org/doc/scipy/)*\n",
+    "\n",
+    "> Nous allons maintenant introduire le dataset **IBM HR Analytics** qui sera au coeur du Jour 2.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# Chargement du dataset IBM HR\n",
+    "df_hr = pd.read_csv('../data/IBM_HR_Attrition.csv')\n",
+    "\n",
+    "print(f'Dimensions : {df_hr.shape}')\n",
+    "print(f\"Target Attrition : {df_hr['Attrition'].value_counts().to_dict()}\")\n",
+    "df_hr.head(3)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 7.1 — Audit qualite\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Verifier : (1) valeurs manquantes, (2) doublons, (3) colonnes constantes (nunique == 1)\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 7.2 — Analyse descriptive\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Calculer le taux d'attrition (% de Yes) pour chaque valeur de 'OverTime' (Yes/No). Afficher sous forme de barplot horizontal.\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### 7.3 Test statistique — t-test de Student\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "from scipy import stats\n",
+    "\n",
+    "# Exemple : est-ce que l'age moyen differe entre ceux qui partent et ceux qui restent ?\n",
+    "yes = df_hr[df_hr['Attrition'] == 'Yes']['Age']\n",
+    "no  = df_hr[df_hr['Attrition'] == 'No']['Age']\n",
+    "\n",
+    "t_stat, p_value = stats.ttest_ind(yes, no)\n",
+    "\n",
+    "print(f'Age moyen (Attrition Yes) : {yes.mean():.1f} ans')\n",
+    "print(f'Age moyen (Attrition No)  : {no.mean():.1f} ans')\n",
+    "print(f't-statistic : {t_stat:.3f}')\n",
+    "print(f'p-value     : {p_value:.4f}')\n",
+    "print()\n",
+    "if p_value < 0.05:\n",
+    "    print('Difference SIGNIFICATIVE (p < 0.05) — H0 rejetee')\n",
+    "else:\n",
+    "    print('Difference NON significative (p >= 0.05) — H0 non rejetee')"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 7.3 — Appliquer le t-test\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Appliquer le meme t-test pour 'MonthlyIncome' et 'YearsAtCompany'. Interpreter les resultats : quelle variable differencie le mieux les deux groupes ?\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Exercice 7.4 — Heatmap de correlation\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "# TODO: Creer une heatmap seaborn de la matrice de correlation des variables numeriques. Identifier les 3 paires de variables les plus correlees.\n",
+    "# Votre code ici :\n",
+    "\n",
+    "# ..."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "## Bilan de la Seance 1\n",
+    "\n",
+    "Felicitations ! Vous avez couvert :\n",
+    "\n",
+    "| Module | Competence acquise |\n",
+    "|--------|-------------------|\n",
+    "| 01 | Definir la Data Science et le role du Data Scientist |\n",
+    "| 02 | Utiliser Jupyter Notebook + Git/GitHub |\n",
+    "| 03 | Appliquer CRISP-DM a un cas metier |\n",
+    "| 04 | Manipuler des donnees avec Pandas et NumPy |\n",
+    "| 05 | Analyser un dataset reel (Titanic) |\n",
+    "| 07 | Realiser une EDA avec tests statistiques |\n",
+    "\n",
+    "**Prochain cours (Seance 2) :** Pipeline ML complet sur IBM HR Analytics — Logistic Regression, Random Forest, XGBoost, SHAP.\n",
+    "\n",
+    "---\n",
+    "*N'oubliez pas de pousser ce notebook sur votre repo GitHub !*\n",
+    "```bash\n",
+    "git add notebooks/Seance_1_Fondamentaux.ipynb\n",
+    "git commit -m 'Seance 1 - Fondamentaux Data Science'\n",
+    "git push origin main\n",
+    "```\n"
+   ]
+  }
+ ]
+}
